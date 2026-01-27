@@ -13,7 +13,7 @@ export function Projects() {
       ],
       supervisor: 'Dr. Bushra Uzair, Associate Professor',
       institution: 'International Islamic University Islamabad',
-      status: 'Defense Completed (2025)',
+      status: 'Defense Completed (2026)',
       period: '2025',
       technologies: ['Coliphage Isolation', 'Biofilm Assays', 'Synergy Testing', 'Environmental Microbiology'],
       image: '/website/Projects/KAUST CV.png',
