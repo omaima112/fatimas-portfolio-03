@@ -5,39 +5,34 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { AboutMe } from './components/AboutMe';
-import { Education } from './components/Education';
 import { Experiences } from './components/Experiences';
 import { Leadership } from './components/Leadership';
-import { Certificates } from './components/Certificates';
 import { Seminars } from './components/Seminars';
 import { PosterPresentations } from './components/PosterPresentations';
 import { Projects } from './components/Projects';
+import { AcademicProjects } from './components/AcademicProjects';
 import { Awards } from './components/Awards';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { useLanguage } from './context/LanguageContext';
 
 type PageKey =
   | 'Homepage'
-  | 'About Me'
-  | 'Experiences'
-  | 'Education'
+  | 'Lab Experience'
   | 'Extracurricular Activities'
-  | 'Certificates'
   | 'Seminars & Workshops'
+  | 'Academic Projects'
   | 'Poster Presentations'
-  | 'Projects'
+  | 'Research Experience'
   | 'Awards'
   | 'Contact';
 
 const pageOrder: PageKey[] = [
   'Homepage',
-  'About Me',
-  'Education',
-  'Projects',
-  'Experiences',
+  'Research Experience',
+  'Lab Experience',
+  'Academic Projects',
   'Extracurricular Activities',
-  'Certificates',
   'Seminars & Workshops',
   'Poster Presentations',
   'Awards',
@@ -46,6 +41,7 @@ const pageOrder: PageKey[] = [
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageKey>('Homepage');
+  const { t } = useLanguage();
   // Mobile paw overlay state
   const [pawPos, setPawPos] = useState<{ x: number; y: number } | null>(null);
 
@@ -74,21 +70,17 @@ export default function App() {
     switch (page) {
           case 'Homepage':
         return <Hero onNavigate={(p) => setCurrentPage(p as PageKey)} />;
-      case 'About Me':
-        return <AboutMe />;
-      case 'Experiences':
+      case 'Lab Experience':
         return <Experiences />;
-      case 'Education':
-        return <Education />;
       case 'Extracurricular Activities':
         return <Leadership />;
-      case 'Certificates':
-        return <Certificates />;
       case 'Seminars & Workshops':
         return <Seminars />;
+      case 'Academic Projects':
+        return <AcademicProjects />;
       case 'Poster Presentations':
         return <PosterPresentations />;
-      case 'Projects':
+      case 'Research Experience':
         return <Projects />;
       case 'Awards':
         return <Awards />;
@@ -105,7 +97,7 @@ export default function App() {
       {pawPos && (
         <img
           src="/cursors/cat-paw.png"
-          alt="paw cursor"
+          alt={t('Paw cursor')}
           style={{
             position: 'fixed',
             left: pawPos.x - 16,

@@ -1,8 +1,10 @@
 import { SectionWrapper } from './SectionWrapper';
 import { InteractiveCard } from './InteractiveCard';
 import { Trophy, Medal, Star } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export function Awards() {
+  const { t } = useLanguage();
   const awards = [
     {
       title: '2nd Position',
@@ -41,10 +43,10 @@ export function Awards() {
         {awards.map((award, index) => (
           <InteractiveCard
             key={index}
-            title={award.title}
-            subtitle={award.subtitle}
-            description={award.description}
-            date={award.date}
+            title={t(award.title)}
+            subtitle={t(award.subtitle)}
+            description={t(award.description)}
+            date={t(award.date)}
             icon={award.icon}
             hoverPreview={award.hoverPreview}
           />

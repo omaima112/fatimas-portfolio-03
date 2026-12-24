@@ -4,7 +4,9 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 export function Contact() {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -38,10 +40,9 @@ export function Contact() {
           {/* Contact Information */}
             <div className="space-y-3 w-full">
               <div className="bg-gradient-to-br from-[#5A2653] to-[#7E3F74] rounded-xl p-8 text-white mx-auto max-w-md w-full">
-              <h3 className="font-heading mb-6">Get In Touch</h3>
+              <h3 className="font-heading mb-6">{t('Get In Touch')}</h3>
               <p className="font-body mb-8 opacity-90">
-                I'm always open to discussing research opportunities, collaborations, 
-                or any questions you may have about my work.
+                {t("I'm always open to discussing research opportunities, collaborations, or any questions you may have about my work.")}
               </p>
 
               <div className="space-y-4">

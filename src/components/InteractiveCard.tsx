@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
+import { useLanguage } from '../context/LanguageContext';
 
 interface HoverPreviewImage {
   src: string;
@@ -35,6 +36,7 @@ export function InteractiveCard({
 }: InteractiveCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [currentIdx, setCurrentIdx] = useState(0);
+  const { t } = useLanguage();
 
   const images = hoverPreview?.images ?? (hoverPreview?.image ? [{ src: hoverPreview.image, caption: hoverPreview.caption }] : []);
 
@@ -107,14 +109,14 @@ export function InteractiveCard({
                   {images.length > 1 && (
                     <>
                       <button
-                        aria-label="Previous"
+                        aria-label={t('Previous image')}
                         onClick={() => setCurrentIdx((i) => (i - 1 + images.length) % images.length)}
                         className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-1 shadow"
                       >
                         ◀
                       </button>
                       <button
-                        aria-label="Next"
+                        aria-label={t('Next image')}
                         onClick={() => setCurrentIdx((i) => (i + 1) % images.length)}
                         className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-1 shadow"
                       >
@@ -127,7 +129,7 @@ export function InteractiveCard({
             </div>
             <div className="p-4 bg-white/90 backdrop-blur">
               <p className="font-body italic text-[#5A2653]">
-                {images.length > 0 ? (images[currentIdx].caption ?? hoverPreview.caption) : hoverPreview.caption}
+                {t(images.length > 0 ? (images[currentIdx].caption ?? hoverPreview.caption ?? '') : hoverPreview.caption ?? '')}
               </p>
             </div>
           </motion.div>

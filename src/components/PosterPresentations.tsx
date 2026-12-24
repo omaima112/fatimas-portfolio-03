@@ -2,8 +2,10 @@ import { SectionWrapper } from './SectionWrapper';
 import { FileText, TrendingUp } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Slideshow } from './Slideshow';
+import { useLanguage } from '../context/LanguageContext';
 
 export function PosterPresentations() {
+  const { t } = useLanguage();
   const posters = [
     {
       title: 'Industrial Biotechnology Applications and Innovations',
@@ -42,11 +44,17 @@ export function PosterPresentations() {
             >
               <div className="relative h-64 overflow-hidden bg-[#F6E1F0]">
                 {poster.slideshow?.images ? (
-                  <Slideshow images={poster.slideshow.images} className="h-full" />
+                  <Slideshow
+                    images={poster.slideshow.images.map((image) => ({
+                      ...image,
+                      caption: image.caption ? t(image.caption) : undefined,
+                    }))}
+                    className="h-full"
+                  />
                 ) : (
                   <ImageWithFallback
                     src={poster.image}
-                    alt={poster.title}
+                    alt={t(poster.title)}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 )}
@@ -55,7 +63,7 @@ export function PosterPresentations() {
                 {poster.award && (
                   <div className="absolute top-4 right-4 bg-gradient-to-r from-[#5A2653] to-[#7E3F74] text-white px-3 py-1 rounded-full flex items-center gap-2 shadow-lg">
                     <TrendingUp className="w-4 h-4" />
-                    <span className="font-heading">{poster.award}</span>
+                    <span className="font-heading">{t(poster.award)}</span>
                   </div>
                 )}
               </div>
@@ -63,11 +71,11 @@ export function PosterPresentations() {
               <div className="p-6">
                 <div className="flex items-start gap-3 mb-3">
                   <FileText className="w-5 h-5 text-[#5A2653] flex-shrink-0 mt-1" />
-                  <h3 className="font-heading text-[#5A2653] text-xl md:text-2xl font-semibold">{poster.title}</h3>
+                  <h3 className="font-heading text-[#5A2653] text-xl md:text-2xl font-semibold">{t(poster.title)}</h3>
                 </div>
                 
-                <p className="font-body text-[#7E3F74] mb-3">{poster.conference}</p>
-                <p className="font-body text-gray-600">{poster.description}</p>
+                <p className="font-body text-[#7E3F74] mb-3">{t(poster.conference)}</p>
+                <p className="font-body text-gray-600">{t(poster.description)}</p>
               </div>
             </div>
           ))}

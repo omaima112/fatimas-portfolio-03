@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Linkedin, Menu, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import { Button } from './ui/button';
+import { useLanguage } from '../context/LanguageContext';
 
 interface HeaderProps {
   pages: string[];
@@ -12,6 +12,7 @@ interface HeaderProps {
 
 export function Header({ pages, currentPage, onNavigate }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
 
   return (
     <header className="sticky top-0 z-50 glassmorphism shadow-sm">
@@ -21,10 +22,10 @@ export function Header({ pages, currentPage, onNavigate }: HeaderProps) {
           <button
             onClick={() => onNavigate('Homepage')}
             className="flex items-center space-x-2"
-            aria-label="Go to home"
+            aria-label={t('Go to home')}
           >
             <span className="font-heading text-[#5A2653] transition-all duration-300 hover:opacity-80">
-              Fatima's Portfolio
+              {t("Fatima's Portfolio")}
             </span>
           </button>
 
@@ -37,16 +38,57 @@ export function Header({ pages, currentPage, onNavigate }: HeaderProps) {
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-lg transition-all duration-300 hover:bg-[#F6E1F0] text-[#5A2653]"
-              aria-label="LinkedIn Profile"
+              aria-label={t('LinkedIn Profile')}
             >
               <Linkedin className="w-5 h-5" />
             </a>
+
+            <div
+              role="group"
+              aria-label={t('Language')}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '2px',
+                padding: '3px',
+                border: '1px solid #EED1E6',
+                borderRadius: '9999px',
+                backgroundColor: '#fff',
+                flexShrink: 0,
+              }}
+            >
+              {(['en', 'es'] as const).map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  lang={option}
+                  aria-label={option === 'en' ? 'English' : 'Español'}
+                  aria-pressed={language === option}
+                  onClick={() => setLanguage(option)}
+                  className="font-heading transition-colors"
+                  style={{
+                    minHeight: '36px',
+                    padding: '0 10px',
+                    border: 0,
+                    borderRadius: '9999px',
+                    backgroundColor: language === option ? '#5A2653' : 'transparent',
+                    color: language === option ? '#fff' : '#5A2653',
+                    fontSize: '13px',
+                    fontWeight: language === option ? 600 : 500,
+                    lineHeight: 1.2,
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {option === 'en' ? 'English' : 'Español'}
+                </button>
+              ))}
+            </div>
 
             {/* Radix DropdownMenu anchored to the right-side actions */}
             <DropdownMenu.Root open={isMenuOpen} onOpenChange={setIsMenuOpen}>
               <DropdownMenu.Trigger asChild>
                 <button
-                  aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                  aria-label={t(isMenuOpen ? 'Close menu' : 'Open menu')}
                   className="p-2 rounded-lg transition-all duration-200 hover:bg-[#F6E1F0] text-[#5A2653]"
                 >
                   {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -76,7 +118,7 @@ export function Header({ pages, currentPage, onNavigate }: HeaderProps) {
                             currentPage === p ? 'font-semibold bg-[#F6E1F0]' : ''
                           }`}
                         >
-                          {p}
+                          {t(p)}
                         </button>
                       </DropdownMenu.Item>
                     ))}

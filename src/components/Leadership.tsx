@@ -2,8 +2,10 @@ import { SectionWrapper } from './SectionWrapper';
 import { Heart, Award, Sparkles } from 'lucide-react';
 import { Slideshow } from './Slideshow';
 import { ImageWithFallback } from './figma/ImageWithFallback';
+import { useLanguage } from '../context/LanguageContext';
 
 export function Leadership() {
+  const { t } = useLanguage();
   const leadership = [
     {
       title: 'Ambassador & Internee — CLC Creative Leadership Conference 2.0',
@@ -54,7 +56,13 @@ export function Leadership() {
           >
             {index === 0 && item.slideshow ? (
               <div className="relative h-64 overflow-hidden bg-[#F6E1F0]">
-                <Slideshow images={item.slideshow.images} className="h-full" />
+                <Slideshow
+                  images={item.slideshow.images.map((image) => ({
+                    ...image,
+                    caption: image.caption ? t(image.caption) : undefined,
+                  }))}
+                  className="h-full"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
               </div>
             ) : null}
@@ -63,7 +71,7 @@ export function Leadership() {
               <div className="relative h-64 overflow-hidden bg-[#F6E1F0]">
                 <ImageWithFallback
                   src={item.image}
-                  alt={item.title}
+                  alt={t(item.title)}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
@@ -74,21 +82,21 @@ export function Leadership() {
               <div className="flex items-start gap-3 mb-3">
                 <div className="flex-shrink-0 mt-1">{item.icon}</div>
                 <h3 className="font-heading text-[#5A2653] text-lg md:text-xl font-semibold">
-                  {item.title}
+                  {t(item.title)}
                 </h3>
               </div>
 
-              <p className="font-body text-[#7E3F74] text-sm mb-2">{item.subtitle}</p>
+              <p className="font-body text-[#7E3F74] text-sm mb-2">{t(item.subtitle)}</p>
               {Array.isArray(item.description) ? (
                 <ul className="list-disc pl-5 text-gray-600 text-sm mb-3">
                   {item.description.map((point, idx) => (
-                    <li key={idx}>{point}</li>
+                    <li key={idx}>{t(point)}</li>
                   ))}
                 </ul>
               ) : (
-                <p className="font-body text-gray-600 text-sm mb-3">{item.description}</p>
+                <p className="font-body text-gray-600 text-sm mb-3">{t(item.description)}</p>
               )}
-              <p className="font-body text-gray-500 text-xs italic">{item.date}</p>
+              <p className="font-body text-gray-500 text-xs italic">{t(item.date)}</p>
             </div>
           </div>
         ))}

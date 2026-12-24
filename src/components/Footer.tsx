@@ -1,11 +1,13 @@
 import { Heart, Linkedin, Mail } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface FooterProps {
-  onNavigate: (page: 'About Me' | 'Experiences' | 'Projects' | 'Contact') => void;
+  onNavigate: (page: 'Lab Experience' | 'Research Experience' | 'Academic Projects' | 'Contact') => void;
 }
 
 export function Footer({ onNavigate }: FooterProps) {
   const currentYear = new Date().getFullYear();
+  const { t } = useLanguage();
 
   return (
     <footer className="bg-gradient-to-br from-[#5A2653] to-[#7E3F74] text-white py-12">
@@ -14,38 +16,38 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Left Side */}
           <div className="text-center md:text-left">
             <h3 className="font-heading mb-2">Fatima</h3>
-            <p className="font-body opacity-90">BS Biotechnology</p>
+            <p className="font-body opacity-90">{t('BS Biotechnology')}</p>
           </div>
 
           {/* Center - Links */}
           <div className="flex flex-wrap justify-center gap-6">
             <button
               type="button"
-              onClick={() => onNavigate('About Me')}
+              onClick={() => onNavigate('Research Experience')}
               className="font-heading hover:text-[#EED1E6] transition-colors duration-200"
             >
-              About
+              {t('Research Experience')}
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('Experiences')}
+              onClick={() => onNavigate('Lab Experience')}
               className="font-heading hover:text-[#EED1E6] transition-colors duration-200"
             >
-              Experience
+              {t('Lab Experience')}
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('Projects')}
+              onClick={() => onNavigate('Academic Projects')}
               className="font-heading hover:text-[#EED1E6] transition-colors duration-200"
             >
-              Projects
+              {t('Academic Projects')}
             </button>
             <button
               type="button"
               onClick={() => onNavigate('Contact')}
               className="font-heading hover:text-[#EED1E6] transition-colors duration-200"
             >
-              Contact
+              {t('Contact')}
             </button>
           </div>
 
@@ -72,7 +74,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="mt-8 pt-8 border-t border-white/20 text-center">
           <p className="font-body flex items-center justify-center gap-2 opacity-90">
-            Made with <Heart className="w-4 h-4 fill-current" /> © {currentYear} Fatima. All rights reserved.
+            {t('Made with')} <Heart className="w-4 h-4 fill-current" /> © {currentYear} Fatima. {t('All rights reserved.')}
           </p>
         </div>
       </div>

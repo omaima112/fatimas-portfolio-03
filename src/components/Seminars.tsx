@@ -2,8 +2,10 @@ import { SectionWrapper } from './SectionWrapper';
 import { InteractiveCard } from './InteractiveCard';
 import { Presentation, Video } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
+import { useLanguage } from '../context/LanguageContext';
 
 export function Seminars() {
+  const { t } = useLanguage();
   const seminars = [
     {
       title: 'Breast Cancer Awareness',
@@ -67,7 +69,7 @@ export function Seminars() {
                 {seminar.image ? (
                   <ImageWithFallback
                     src={seminar.image}
-                    alt={seminar.title}
+                    alt={t(seminar.title)}
                     className="w-full h-full object-cover"
                   />
                 ) : null}
@@ -77,11 +79,11 @@ export function Seminars() {
               <div className="p-6">
                 <div className="flex items-start gap-3 mb-3">
                   <div className="flex-shrink-0 mt-1">{seminar.icon}</div>
-                  <h3 className="font-heading text-[#5A2653] text-lg md:text-xl font-semibold">{seminar.title}</h3>
+                  <h3 className="font-heading text-[#5A2653] text-lg md:text-xl font-semibold">{t(seminar.title)}</h3>
                 </div>
 
-                <p className="font-body text-[#7E3F74] text-sm mb-2">{seminar.subtitle}</p>
-                <p className="font-body text-gray-600 text-sm">{seminar.description}</p>
+                <p className="font-body text-[#7E3F74] text-sm mb-2">{t(seminar.subtitle)}</p>
+                <p className="font-body text-gray-600 text-sm">{t(seminar.description)}</p>
               </div>
             </div>
           ))}
